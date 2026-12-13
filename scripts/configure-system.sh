@@ -5,8 +5,8 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 PACKAGE_FILE="${REPO_ROOT}/config/packages/minimal.txt"
 
-log() { printf '[ChockUbuntu] %s\\n' "$*"; }
-die() { printf '[ChockUbuntu] ERROR: %s\\n' "$*" >&2; exit 1; }
+log() { printf '[ChockUbuntu] %s\n' "$*"; }
+die() { printf '[ChockUbuntu] ERROR: %s\n' "$*" >&2; exit 1; }
 
 [[ "${EUID}" -eq 0 ]] || die "Run this script with sudo or as root."
 [[ -r /etc/os-release ]] || die "Cannot identify the operating system."
