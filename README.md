@@ -55,13 +55,13 @@ The scripts in `scripts/` configure an existing Ubuntu 24.04 installation. Run t
 4. Run the configuration script with administrator privileges:
 
 ```bash
-sudo ./scripts/configure-system.sh
+sudo bash ./scripts/configure-system.sh
 ```
 
 5. Apply branding after adding original assets:
 
 ```bash
-sudo ./scripts/apply-branding.sh
+sudo bash ./scripts/apply-branding.sh
 ```
 
 These scripts do not repartition disks, replace the kernel, or perform an unattended OS installation.
