@@ -4,7 +4,7 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 BRANDING_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)/branding"
 
-log() { printf '[ChockUbuntu] %s\\n' "$*"; }
+log() { printf '[ChockUbuntu] %s\n' "$*"; }
 
 [[ "${EUID}" -eq 0 ]] || { echo "Run with sudo or as root." >&2; exit 1; }
 [[ -d "${BRANDING_DIR}" ]] || { echo "Branding directory missing." >&2; exit 1; }
