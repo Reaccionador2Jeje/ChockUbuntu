@@ -1,0 +1,13 @@
+# ChockUbuntu Minimal - initial XFCE package set
+# One APT package name per line; lines beginning with # are comments.
+# Initial selection; review during ISO integration.
+
+xfce4
+xfce4-goodies
+xfce4-terminal
+thunar
+mousepad
+lightdm
+network-manager
+network-manager-gnome
+firefox
