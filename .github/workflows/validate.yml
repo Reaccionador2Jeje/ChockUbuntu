@@ -1,0 +1,38 @@
+name: Validate ChockUbuntu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate scripts and package manifest
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate shell syntax
+        run: |
+          bash -n scripts/configure-system.sh
+          bash -n scripts/apply-branding.sh
+
+      - name: Validate package manifest
+        run: |
+          test -s config/packages/minimal.txt
+          if grep -Ev '^[[:space:]]*(#.*)?$|^[a-z0-9][a-z0-9+.-]*$' config/packages/minimal.txt; then
+            echo "Package manifest contains an invalid line."
+            exit 1
+          fi
+
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f docs/BUILDING.md
